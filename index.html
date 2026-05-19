@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cola 运营团队分工</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  background: #fafafa;
+  padding: 60px 40px;
+  color: #1a1a1a;
+}
+.title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 48px;
+  color: #1a1a1a;
+}
+.org-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+/* Vincent 顶层 */
+.top-node {
+  background: #f1752d;
+  color: #fff;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(241,117,45,0.25);
+}
+.top-node .role { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+/* 连接线 */
+.connector {
+  width: 2px;
+  height: 24px;
+  background: #ddd;
+}
+.connector-h {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+}
+.connector-h::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 24px;
+  background: #ddd;
+}
+/* 三列 */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.column-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #eee;
+  text-align: center;
+}
+.column-header.domestic { border-color: #f1752d; color: #f1752d; }
+.column-header.overseas { border-color: #2d8cf0; color: #2d8cf0; }
+.column-header.content { border-color: #7c3aed; color: #7c3aed; }
+/* 卡片 */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #eee;
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.card-name {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.card-type {
+  font-size: 11px;
+  color: #fff;
+  background: #ccc;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.card-type.full { background: #f1752d; }
+.card-type.intern { background: #52c41a; }
+.card-type.advisor { background: #2d8cf0; }
+.card-type.junior { background: #7c3aed; }
+.card-type.new { background: #faad14; color: #1a1a1a; }
+.card-tasks {
+  list-style: none;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.8;
+}
+.card-tasks li::before {
+  content: '·';
+  margin-right: 6px;
+  color: #ccc;
+}
+.card-report {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #999;
+}
+/* 顾问行 */
+.advisors {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.advisor-chip {
+  background: #f0f7ff;
+  border: 1px solid #d0e5ff;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #2d8cf0;
+  font-weight: 500;
+}
+/* 底部招聘 */
+.hiring-section {
+  margin-top: 48px;
+  width: 100%;
+  max-width: 1100px;
+}
+.hiring-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #888;
+}
+.hiring-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.hiring-card {
+  background: #fff;
+  border: 1.5px dashed #ddd;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.hiring-card .priority {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f1752d;
+  margin-bottom: 6px;
+}
+.hiring-card .job-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+.hiring-card .job-note {
+  font-size: 11px;
+  color: #999;
+  margin-top: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="title">Cola 运营/增长团队</div>
+
+<div class="org-chart">
+  <!-- Vincent -->
+  <div class="top-node">
+    Vincent
+    <div class="role">国内策略 · 品牌调性 · 视频方向</div>
+  </div>
+  
+  <div class="connector"></div>
+
+  <!-- 三列 -->
+  <div class="columns">
+    <!-- 国内 -->
+    <div class="column">
+      <div class="column-header domestic">国内运营</div>
+      
+      <div class="card">
+        <div class="card-name">静雯</div>
+        <span class="card-type full">全职</span>
+        <ul class="card-tasks">
+          <li>社区内生体系（Crew→Friends）</li>
+          <li>创作者计划（KOC合作）</li>
+          <li>小红书官方账号</li>
+          <li>用户故事采集</li>
+        </ul>
+        <div class="card-report">→ Vincent 指导</div>
+      </div>
+
+      <div class="card">
+        <div class="card-name">王文钦</div>
+        <span class="card-type intern">实习生</span>
+        <ul class="card-tasks">
+          <li>用户群管理</li>
+          <li>用户showcase整理</li>
+          <li>线上线下活动</li>
+        </ul>
+        <div class="card-report">→ 静雯 / Vincent</div>
+      </div>
+
+      <div class="card">
+        <div class="card-name">禾冉</div>
+        <span class="card-type intern">实习生</span>
+        <ul class="card-tasks">
+          <li>SEO执行（子木指导）</li>
+          <li>内部工具/自动化</li>
+          <li>竞品监控</li>
+          <li>用户群管理（交接中）</li>
+        </ul>
+        <div class="card-report">→ Vincent / 子木</div>
+      </div>
+    </div>
+
+    <!-- 海外 -->
+    <div class="column">
+      <div class="column-header overseas">海外增长</div>
+      
+      <div class="card">
+        <div class="card-name">闫铭</div>
+        <span class="card-type advisor">顾问</span>
+        <span class="card-type new">本周开始</span>
+        <ul class="card-tasks">
+          <li>海外增长策略</li>
+          <li>定方向、定平台、定内容模型</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-name">周宏怡</div>
+        <span class="card-type full">全职</span>
+        <span class="card-type new">本周开始</span>
+        <ul class="card-tasks">
+          <li>海外社媒内容产出</li>
+          <li>红人建联/沟通/推进/交付</li>
+        </ul>
+        <div class="card-report">→ 闫铭 / Vincent</div>
+      </div>
+    </div>
+
+    <!-- 内容/视频 -->
+    <div class="column">
+      <div class="column-header content">视频内容</div>
+      
+      <div class="card">
+        <div class="card-name">赵子铭</div>
+        <span class="card-type new">月底入职</span>
+        <ul class="card-tasks">
+          <li>产品demo视频</li>
+          <li>用户故事视频</li>
+          <li>社媒短视频（拍摄/剪辑/后期）</li>
+        </ul>
+        <div class="card-report">→ Vincent</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顾问 -->
+  <div class="advisors">
+    <div class="advisor-chip">子木 · SEO顾问</div>
+  </div>
+
+  <!-- 招聘 -->
+  <div class="hiring-section">
+    <div class="hiring-title">🔍 持续招聘</div>
+    <div class="hiring-grid">
+      <div class="hiring-card">
+        <div class="priority">P0</div>
+        <div class="job-title">海外增长负责人</div>
+        <div class="job-note">全职 · 急招</div>
+      </div>
+      <div class="hiring-card">
+        <div class="priority">P1</div>
+        <div class="job-title">品牌/视频内容负责人</div>
+        <div class="job-note">全职 · 同步招</div>
+      </div>
+      <div class="hiring-card">
+        <div class="priority">P1</div>
+        <div class="job-title">国内增长负责人</div>
+        <div class="job-note">全职 · 看缘分</div>
+      </div>
+      <div class="hiring-card">
+        <div class="priority">P2</div>
+        <div class="job-title">技术型增长</div>
+        <div class="job-note">全职 · 不急</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
